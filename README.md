@@ -1,185 +1,273 @@
-# Institution of Engineers (India) — MGR Student Chapter Management Platform
-### Dr. M.G.R. Educational and Research Institute (Deemed to be University)
-**Accredited with A+ Grade by NAAC | Graded Autonomy Status | ISO 21001:2018 Certified**
+# MGR IEI STUDENTS CHAPTER
+
+> Institutional Operations & Management Platform  
+> **The Institution of Engineers (India) — Dr. M.G.R. Educational and Research Institute Student Chapter**  
+> *Charter 1935 • Tamil Nadu State Centre • NAAC A+ Accredited University*
 
 ---
 
-## 1. Executive Summary
+## 1. Project Description
 
-This is the official, production-ready institutional web application and mobile-responsive platform for the **Institution of Engineers (India) — MGR Student Chapter**. It serves as the permanent digital operations center for the Chapter's Office Bearers, Executive Committee Members, Staff Coordinator, and University leadership.
+**MGR IEI STUDENTS CHAPTER** is an institutional-grade web platform and real-time operations dashboard engineered for the office bearers, executive committee members, university staff coordinators, and faculty advisors of the IEI Student Chapter at Dr. M.G.R. Educational and Research Institute (Deemed to be University).
 
----
-
-## 2. Institutional Branding & Logos
-
-Both uploaded logos have been permanently integrated without redrawing, distortion, or alteration:
-
-1. **Website Logo (`public/assets/website-logo.png`):**
-   - Official Dr. M.G.R. Educational and Research Institute University banner with NAAC A+ accreditation emblem.
-   - Configured in the login portal, navigation top-bar, modal dialogs, and official institutional PDF reports.
-
-2. **APK Logo (`public/assets/apk-logo.png`):**
-   - Official Institution of Engineers (India) Royal Charter circular crest (Established 1935).
-   - Configured as the Android application launcher icon (all 6 mipmap densities: mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi), PWA Web App Manifest, Apple Touch icon, and sidebar insignia.
+The platform digitizes:
+- **Two-Level Institutional Work Approval Workflow:** First-level approval by Chapter Officers (Chairman, Vice-Chairman, Secretary, Joint Secretary) followed by final sign-off by the University Staff Coordinator/Admin.
+- **My Works & Duration Tracking:** Individual task tracking with hours and minutes worked recording.
+- **Chapter Community Work Stream:** Institutional feed with duration logging, photo evidence, and document attachments.
+- **Weekly Submission Compliance:** Asia/Kolkata timezone-enforced weekly work restrictions with dynamic week calculation.
+- **Students Work Analytics:** Aggregate hours, completion rates, and rankings for university governance.
+- **Official Meetings & Event Attendance:** Strictly linked to scheduled meetings with automated circular broadcasting.
+- **Enterprise Traffic Engine & Virtual Waiting Room:** High-capacity Redis sliding-window rate limiting, FIFO queueing, and load protection scaled for 1,500+ registered members.
+- **Dual-Mode Backend Architecture:** Deployable on Hostinger Web Hosting (PHP 8.x + MySQL + NVMe Storage), Hostinger KVM VPS (Node.js + Express + Redis + MySQL + Socket.IO), or Firebase Cloud.
 
 ---
 
-## 3. User Roles & Access Hierarchy
+## 2. Technology Stack
 
-The platform implements the exact 10 IEI Student Chapter roles:
+### Frontend
+- **Framework:** React 18.3 (Single Page Application via Vite 5)
+- **Styling:** Tailwind CSS 3.4 with custom institutional Navy & Gold color tokens
+- **Icons:** Lucide React
+- **Document Generation:** jsPDF & jsPDF-AutoTable (Institutional PDF exports)
+- **Client Routing:** Hash-based SPA routing with deep-link state preservation
 
-| S.No | Chapter Role | Authority Tier | Work Scope |
-|---|---|---|---|
-| 1 | **Chairman** | First-Level Approver | Overall chapter governance, 1st-level report review & approval, executive submissions to Staff Coordinator |
-| 2 | **Vice Chairman** | First-Level Approver | Governance support, 1st-level report review & approval, executive submissions |
-| 3 | **Secretary** | First-Level Approver | Official chapter minutes, records, 1st-level report review & approval, meeting attendance |
-| 4 | **Joint Secretary** | First-Level Approver | Secretarial assistance, 1st-level report review & approval, attendance recording |
-| 5 | **Treasurer** | Chapter Finance Officer | Chapter accounts, budget reconciliations, financial report submissions |
-| 6 | **Joint Treasurer** | Chapter Finance Lead | Accounts support, vouchers, financial submissions |
-| 7 | **Membership Director** | Membership Directorate | Chapter enrolment verification, member audit rolls, student onboarding |
-| 8 | **Event Management Head** | Events Directorate | Technical symposiums, workshops, venue coordination, task assignment |
-| 9 | **Executive Member** | Committee Lead | Task execution, progress updates, work report submission, community interaction |
-| 10 | **Admin (Staff Coordinator)** | Final Authority | Final institutional approval authority, user & role management, official records sealed |
+### Backend & Real-Time APIs (Dual-Mode)
+- **Node.js / Express Server:** Node.js 20+ LTS, Express 5, CORS, Helmet
+- **Real-Time WebSockets:** Socket.IO 4 with per-user and per-IP connection limits
+- **PHP 8 REST API:** Hostinger LiteSpeed/Apache REST backend with server-side RBAC
+- **In-Memory Store:** Redis 7 (atomic sliding-window Lua scripts, FIFO sorted-set queue)
+
+### Database & Storage
+- **Primary Database:** MySQL 8.0+ / MariaDB 10.6+ (17 relational indexed tables)
+- **Cloud Backend:** Google Cloud Firestore & Firebase Authentication (optional fallback)
+- **Local / Hostinger Storage:** POSIX-compliant NVMe disk storage with script execution prevention (`.htaccess`)
 
 ---
 
-## 4. Work Report Submission & Two-Level Approval Workflow
-
-The workflow enforces strict institutional governance:
+## 3. Project Folder Structure
 
 ```
-[Member Submits Report]
-          │
-          ▼
-Status: `Pending First-Level Approval`
-          │
-          ├──> Reviewed by ANY ONE of:
-          │    • Chairman
-          │    • Vice Chairman
-          │    • Secretary
-          │    • Joint Secretary
-          │
-          ├──> [If Rejected]: Status -> `Rejected` (Returns to member with reason for correction)
-          │
-          └──> [If Approved]:
-               • Records: `First-Level Approved By: [Name] — [Role]`, Timestamp, Remarks
-               • Status -> `Pending Final Approval`
-               • Locks out duplicate first-level approvals
-               • Forwards directly to Admin (Staff Coordinator)
-                         │
-                         ▼
-             [Final Staff Coordinator Review]
-                         │
-                         ├──> [If Rejected]: Status -> `Rejected` (Requires resubmission)
-                         │
-                         └──> [If Approved]:
-                              • ONLY Staff Coordinator approval sets status -> `Completed`
-                              • Records: Final Approver Identity, Timestamp, Remarks
-                              • Generates downloadable signed institutional PDF
+mgr-iei-platform/
+├── .github/                      # GitHub Actions CI/CD workflows
+│   └── workflows/deploy.yml
+├── android/                      # Capacitor Android native project
+├── database/                     # MySQL Database Schemas & Migrations
+│   ├── schema.sql                # Complete 17-table MySQL schema
+│   ├── seed.sql                  # Clean institutional configuration seed
+│   ├── immutability_triggers.sql # MySQL engine-level audit immutability
+│   └── verify.php                # Database connectivity & integrity validator
+├── nginx/                        # Production Nginx reverse proxy configuration
+│   └── mgr-iei.conf
+├── public/                       # Static public assets & PHP 8 API
+│   ├── api/                      # Hostinger PHP 8.x REST API endpoints
+│   │   ├── auth.php              # Rate-limited login & session management
+│   │   ├── bootstrap.php         # RBAC helper functions & session verification
+│   │   ├── data.php              # Server-side collection authorization
+│   │   ├── setup.php             # Atomic one-time Master Admin setup
+│   │   └── verify.php            # Schema verification utility
+│   ├── assets/                   # Institutional logos & photo gallery
+│   └── .htaccess                 # LiteSpeed/Apache routing & security headers
+├── server/                       # Node.js Enterprise Backend (Hostinger VPS)
+│   ├── config/trafficConfig.js   # Rate limits & waiting room thresholds
+│   ├── middleware/               # Rate limiters & waiting room guard
+│   ├── routes/                   # Queue & Traffic management routes
+│   ├── services/                 # Redis, MySQL pool, & Socket.IO engines
+│   └── index.js                  # Express HTTP & WebSocket entry point
+├── src/                          # React Frontend Application Source
+│   ├── components/               # Modular UI components by domain
+│   │   ├── admin/                # Traffic Management Dashboard
+│   │   ├── analytics/            # Students Work Analytics
+│   │   ├── approvals/            # Two-Level Review & Approval Workflow
+│   │   ├── community/            # Community Work Updates & Duration
+│   │   ├── tasks/                # My Works & Work Assignments
+│   │   └── waiting-room/         # Virtual Waiting Room branded interface
+│   ├── config/roles.js           # 11 institutional roles & permission matrix
+│   ├── context/AuthContext.jsx   # Dual-mode authentication provider
+│   ├── pages/                    # WelcomePage, LoginPage, DashboardPage
+│   ├── services/                 # Firebase & Hostinger API abstraction
+│   ├── App.jsx                   # Root application routing
+│   └── main.jsx                  # Application entry point
+├── systemd/                      # Linux systemd service unit
+│   └── mgr-iei-backend.service
+├── test/                         # Comprehensive Automated Test Suites
+│   ├── verification-suite.js     # 71 institutional role & workflow tests
+│   ├── hostinger-security-suite.mjs # 33 security & RBAC tests
+│   ├── traffic-engine-suite.mjs  # 15 rate limiting & waiting room tests
+│   └── load-testing-suite.mjs    # Concurrency benchmark (50 -> 1500 users)
+├── .env.example                  # Frontend environment variables template
+├── .env.vps.example              # Hostinger VPS backend environment template
+├── .gitignore                    # Excludes binaries, credentials, node_modules
+├── package.json                  # NPM dependencies and scripts
+└── vite.config.js                # Vite build pipeline configuration
 ```
 
-### Direct Escalation for Officer Submissions
-When a First-Level Approver (Chairman, Vice Chairman, Secretary, Joint Secretary) submits their own work report, the submission **bypasses Level 1** and is forwarded **DIRECTLY to Admin (Staff Coordinator)** with status `Pending Final Approval`.
+---
+
+## 4. Installation & Setup Instructions
+
+### Prerequisites
+- **Node.js:** v20.x or v22.x LTS ([Download Node.js](https://nodejs.org/))
+- **NPM:** v10.x+ (bundled with Node.js)
+- **Git:** v2.30+ ([Download Git](https://git-scm.com/))
+- **MySQL:** v8.0+ or MariaDB 10.6+ (for local database testing)
+- **Redis:** v7.0+ (optional for local rate limiting; automatic in-memory fallback enabled)
+
+### Step 1: Clone the Repository
+```bash
+git clone https://github.com/FallenAngel-666/mgr-iei-dashboard.git
+cd mgr-iei-dashboard
+```
+
+### Step 2: Install Dependencies
+```bash
+npm install
+```
 
 ---
 
-## 5. Mandatory Weekly Status Module
+## 5. Development Server Commands
 
-A dedicated **Weekly Status** section is embedded directly into the central dashboard:
-- **Weekly Filter:** Filter by Current Week (Week 45), Week 44, Week 43, or All Weeks.
-- **5-Metric Register:**
-  1. Work Assigned This Week
-  2. Work Completed This Week (Strictly requires final Staff Coordinator sign-off)
-  3. Work Pending / In Progress
-  4. Work Awaiting Approval (1st-Level + Final)
-  5. Rejected Work Requiring Correction
-- **Completion Rate Visualization:** Interactive progress bar calculating percentage of tasks sealed as Completed.
-- **Weekly Work Register Table:** Inspect each task's 1st-level approver identity and final approver identity.
-- **One-Click Export:** Download official formatted Weekly Status PDF with signature blocks.
-
----
-
-## 6. Community-Style Work Updates
-
-A private institutional social stream replacing rigid PPM checklists:
-- Members post work completed or ongoing progress.
-- Include rich text, uploaded work photos, and attached document names.
-- Displays author name, official role badge, and timestamps.
-- Peer acknowledgement: "Acknowledge" (Like) and "Commend" (Celebrate) reactions.
-- Preserved chronologically for future institutional audit.
-
----
-
-## 7. Attendance Management Scope
-
-**STRICT COMPLIANCE RULE:** Attendance tracking is exclusively restricted to **official Committee Meetings and Chapter Events**. Routine classroom attendance is completely barred.
-- Attendance records must be explicitly linked to a scheduled meeting or event.
-- Roll call captures: `Present`, `Absent`, or `Excused`.
-- Notes and signed attendance sheets are stored and exportable as official PDF sheets.
-
----
-
-## 8. Firebase Backend & Architecture
-
-- **Firebase Authentication:** Secure email/password login, password resets, session state.
-- **Cloud Firestore:** Collections for `iei_users`, `iei_tasks`, `iei_updates`, `iei_events`, `iei_attendance`, `iei_announcements`, `iei_certificates`, `iei_achievements`, `iei_notifications`.
-- **Firebase Storage:** Encrypted storage for report proofs, posters, and signed certificates.
-- **Security Rules:** Enforces server-side role validation (`firestore.rules` and `storage.rules`). Only Staff Coordinator can mark tasks as `Completed`.
-
----
-
-## 9. Native Applications: Windows Desktop & Android APK
-
-The platform provides compiled standalone executables for both **Windows Desktop** and **Android Mobile**:
-
-### A. Windows Desktop Application
-The Windows desktop application is packaged using Electron and Electron-Builder with native window controls, responsive DPI scaling, and official IEI window & taskbar icon (`public/assets/icon.ico`).
-
-- **Standalone Portable Executable (Root Deliverable):**
-  `C:\Users\Sripriyan\.gemini\antigravity\scratch\mgr-iei-platform\mgr-iei-windows-app.exe` (111 MB)
-  *(Double-click to launch directly on any 64-bit Windows machine without installation).*
-
-- **Direct Unpacked Native Executable (Zero startup delay):**
-  `C:\Users\Sripriyan\.gemini\antigravity\scratch\mgr-iei-platform\release\win-unpacked\MGR IEI Student Chapter.exe`
-
-- **Build Windows Executable Command:**
-  ```bash
-  npm run build:win
-  ```
-
----
-
-### B. Android Mobile Application (APK)
-The Android mobile application is built using Capacitor 7 with OpenJDK 25 and Android SDK:
-- Application ID: `in.edu.drmgrdu.iei.studentchapter`
-- App Name: `MGR IEI Student Chapter`
-- Android Launcher Icons: Uploaded circular IEI Royal Charter crest deployed across all mipmap folders (`mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`).
-- **Compiled Debug APK (Root Deliverable):**
-  `C:\Users\Sripriyan\.gemini\antigravity\scratch\mgr-iei-platform\mgr-iei-app-debug.apk` (9.8 MB)
-- **Original Gradle Output:**
-  `android/app/build/outputs/apk/debug/app-debug.apk`
-- **Build Android APK Command:**
-  ```bash
-  npm run build:android
-  ```
-
----
-
-## 10. Running & Testing
-
-### Run Development Server
+### Start Frontend Development Server
 ```bash
 npm run dev
 ```
+Opens Vite development server at `http://localhost:5173`.
 
-### Execute Automated Test Suite (12 Scenarios)
+### Start Enterprise Node.js Backend Server
+```bash
+npm run start:server
+```
+Runs Express & Socket.IO server on `http://localhost:3000`.
+
+---
+
+## 6. Testing & Quality Verification
+
+Run the full automated test suite (**119 tests, 100% pass requirement**):
 ```bash
 npm test
 ```
 
-### Production Build
+Run specialized test suites:
+```bash
+# 1. Institutional Roles, Workflows, & Approval Hierarchy (71 Tests)
+node test/verification-suite.js
+
+# 2. Hostinger Security, RBAC, & Database Integrity (33 Tests)
+npm run test:security
+
+# 3. Redis Rate Limiting & Virtual Waiting Room (15 Tests)
+npm run test:traffic
+
+# 4. VPS Concurrency Benchmark (50 -> 1,500 Concurrent Users)
+npm run test:load
+```
+
+---
+
+## 7. Production Build Commands
+
+Compile optimized production assets:
 ```bash
 npm run build
 ```
-"# mgr-iei-dashboard" 
-"# mgr-iei-dashboard" 
+Generates production bundle in `dist/` with chunk splitting, gzip compression, and sub-resource integrity.
+
+To preview production build locally:
+```bash
+npm run preview
+```
+
+To build for Hostinger Web Hosting:
+```bash
+npm run build:hostinger
+```
+Packages all frontend assets, PHP 8 APIs, database schemas, and `.htaccess` into `hostinger-deploy-package.zip`.
+
+---
+
+## 8. Environment Variable Configuration
+
+Create your local environment configuration:
+```bash
+cp .env.example .env.local
+```
+
+### Frontend Configuration (`.env.local` / `.env.production`)
+| Variable | Description | Default |
+|---|---|---|
+| `VITE_BACKEND_MODE` | Set to `hostinger` or `firebase` | `hostinger` |
+| `VITE_API_BASE_URL` | Base path for REST API endpoints | `/api` |
+| `VITE_APP_URL` | Fully qualified domain URL (no trailing slash) | Auto-detected |
+| `VITE_ENABLE_ERROR_LOGGING` | Enable client audit logging | `true` |
+
+### VPS Backend Configuration (`.env` on Hostinger VPS)
+Reference [.env.vps.example](file:///.env.vps.example) for setting up:
+- `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
+- `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`
+- `APP_SECRET`, `WAITING_ROOM_SECRET`
+- `MAX_ACTIVE_SESSIONS` (Default: 350 for 2 vCPU / 8 GB RAM)
+
+---
+
+## 9. Firebase Configuration (Optional Cloud Mode)
+
+When running on Firebase Cloud:
+1. Create a Firebase project in the [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Email/Password** authentication in Firebase Auth.
+3. Deploy Firestore and Storage security rules:
+   ```bash
+   npm run deploy:rules
+   ```
+4. Populate Firebase credentials in `.env.local` using the template in `.env.example`.
+
+---
+
+## 10. Backend Deployment Requirements
+
+### Runtime Requirements
+- **Hostinger KVM 2 VPS:** 2 vCPU, 8 GB RAM, 100 GB NVMe (or equivalent Linux server).
+- **Process Manager:** `systemd` (service unit provided in `systemd/mgr-iei-backend.service`).
+- **Reverse Proxy:** Nginx with SSL, HTTP/2, WebSocket proxying, and client upload limits (`nginx/mgr-iei.conf`).
+
+---
+
+## 11. Hostinger Deployment Instructions
+
+### Deployment Option A: Hostinger Web Hosting (Shared / Cloud / LiteSpeed)
+1. In Hostinger hPanel, create a MySQL database and user.
+2. Open **phpMyAdmin**, import `database/schema.sql`, then import `database/seed.sql`.
+3. Upload and extract `hostinger-deploy-package.zip` into `public_html/`.
+4. Copy `api/config.example.php` to `api/config.php` and configure database credentials and `APP_SECRET`.
+5. Visit `https://yourdomain.com/api/setup.php` to complete atomic Master Administrator initialization.
+6. Access the dashboard at `https://yourdomain.com/#/login`.
+
+### Deployment Option B: Hostinger KVM 2 VPS (Node.js + Redis + MySQL)
+Follow the complete step-by-step walkthrough in:  
+[HOSTINGER_VPS_DEPLOYMENT_GUIDE.md](file:///HOSTINGER_VPS_DEPLOYMENT_GUIDE.md)
+
+---
+
+## 12. Important Security Considerations
+
+1. **Zero Credentials in Git:**  
+   Plaintext passwords, private certificates, service accounts, and `.env` files are strictly excluded via `.gitignore`. Never commit credentials to GitHub.
+2. **Account Brute-Force Defense:**  
+   Login is rate-limited to 5 failed attempts per account per 15 minutes with exponential progressive backoff. Accounts are never permanently locked to prevent denial-of-service.
+3. **Session Revocation:**  
+   Logging out immediately revokes bearer tokens in the server-side database (`iei_revoked_tokens`) and destroys sessions.
+4. **Append-Only Immutability:**  
+   `system_audit_logs` records cannot be updated or deleted by any user or API endpoint.
+5. **Upload Protection:**  
+   Uploaded files are restricted to 15 MB, verified using MIME magic bytes (`finfo`), and executed with script execution blocked (`php_flag engine off` in `uploads/.htaccess`).
+6. **Confidential Directory Access:**  
+   The Membership Directory is exclusively accessible to authorized personnel (Joint Secretary, Membership Directors, and Master Administrator).
+
+---
+
+## 13. Institutional Authority & Contacts
+
+**Dr. M.G.R. Educational and Research Institute (Deemed to be University)**  
+*Faculty Advisor:* Dr. Antony Xavier Bronson  
+*Official Email:* [iei@drmgrdu.ac.in](mailto:iei@drmgrdu.ac.in)  
+*Charter:* 1935 • Tamil Nadu State Centre

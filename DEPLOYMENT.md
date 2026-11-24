@@ -82,15 +82,15 @@ The repository includes pre-configured settings for standard institutional cloud
 ## 5. Security & Environment Configuration
 
 ### Environment Variables
-Environment templates are stored in `.env.example` and `.env.production`:
+Environment templates are stored in `.env.example` and `.env.vps.example`:
 ```env
-VITE_FIREBASE_API_KEY=AIzaSyCddFLGz2TjRGmpg8cNcWrm-rtYmNNXvXE
+VITE_FIREBASE_API_KEY=your_firebase_web_api_key_here
 VITE_FIREBASE_AUTH_DOMAIN=mgr-iei-dashboard.firebaseapp.com
 VITE_FIREBASE_PROJECT_ID=mgr-iei-dashboard
 VITE_FIREBASE_STORAGE_BUCKET=mgr-iei-dashboard.firebasestorage.app
-VITE_FIREBASE_MESSAGING_SENDER_ID=143073801647
-VITE_FIREBASE_APP_ID=1:143073801647:web:e75f4300893c55b39a6b5a
-VITE_FIREBASE_MEASUREMENT_ID=G-3R5NMW0K39
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+VITE_FIREBASE_APP_ID=1:000000000000:web:your_web_app_id
+VITE_FIREBASE_MEASUREMENT_ID=G-XXXXXXXXXX
 ```
 
 ### Cloud Storage Note
