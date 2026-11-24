@@ -1,7 +1,17 @@
 # ==============================================================================
 # IEI MGR STUDENTS CHAPTER — PROTECTED API DIRECTORY RULES (HOSTINGER LITESPEED / APACHE)
 # ==============================================================================
-Options -Indexes -ExecCGI
+Options -Indexes +FollowSymLinks
+
+# Disable LiteSpeed cache on all API endpoints so POST, PUT, DELETE are never cached
+<IfModule LiteSpeed>
+  CacheLookup off
+</IfModule>
+
+# Ensure PHP scripts are executed cleanly under LiteSpeed / Apache
+<IfModule mod_mime.c>
+  AddType application/x-httpd-php .php
+</IfModule>
 
 # Forward Authorization header cleanly to PHP on Hostinger LiteSpeed/FastCGI
 <IfModule mod_rewrite.c>

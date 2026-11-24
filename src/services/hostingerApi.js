@@ -84,7 +84,15 @@ async function apiRequest(endpoint, { method = 'GET', body = null, auth = true }
   try {
     data = await response.json();
   } catch {
-    const err = new Error(`Hostinger API returned non-JSON response (HTTP ${response.status}).`);
+    let detail = '';
+    if (response.status === 405) {
+      detail = ' HTTP 405 Method Not Allowed — ensure api/.htaccess permits PHP execution and .htaccess does not rewrite POST requests to index.html.';
+    } else if (response.status === 404) {
+      detail = ' Endpoint not found (404) — ensure the api/ folder exists in public_html/.';
+    } else if (response.status === 500) {
+      detail = ' Internal Server Error (500) — verify api/config.php MySQL credentials.';
+    }
+    const err = new Error(`Hostinger API returned non-JSON response (HTTP ${response.status}).${detail}`);
     err.status = response.status;
     err.code = 'NON_JSON_RESPONSE';
     throw err;

@@ -24,12 +24,33 @@ $CONFIG = require $configPath;
 // Safe CORS handling for same-origin or configured production domains
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowedOrigins = $CONFIG['ALLOWED_ORIGINS'] ?? [];
-if ($origin !== '' && in_array($origin, $allowedOrigins, true)) {
+$isAllowedOrigin = false;
+
+if ($origin !== '') {
+    if (in_array($origin, $allowedOrigins, true)) {
+        $isAllowedOrigin = true;
+    } elseif (empty($allowedOrigins)) {
+        // Automatically allow same-host origins (including www/non-www and local testing)
+        $parsedOrigin = parse_url($origin, PHP_URL_HOST);
+        $host = parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
+        if ($parsedOrigin && $host && (
+            $parsedOrigin === $host ||
+            $parsedOrigin === "www.{$host}" ||
+            "www.{$parsedOrigin}" === $host ||
+            $parsedOrigin === 'localhost' ||
+            $parsedOrigin === '127.0.0.1'
+        )) {
+            $isAllowedOrigin = true;
+        }
+    }
+}
+
+if ($isAllowedOrigin && $origin !== '') {
     header("Access-Control-Allow-Origin: {$origin}");
     header('Vary: Origin');
     header('Access-Control-Allow-Credentials: true');
-    header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type, Authorization');
+    header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
