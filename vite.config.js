@@ -15,6 +15,9 @@ export default defineConfig({
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
+          'vendor-three': ['three'],
+          'vendor-gsap': ['gsap'],
+          'vendor-geo': ['topojson-client', 'world-atlas/countries-110m.json'],
           'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore', 'firebase/storage'],
           'vendor-pdf': ['jspdf', 'jspdf-autotable'],
           'vendor-icons': ['lucide-react']

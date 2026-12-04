@@ -71,3 +71,78 @@
     color: black !important;
   }
 }
+
+/* ============================================================================
+   IEI NEXUS — 3D NEURAL MULTIVERSE, BLENDED HUD & HOLOGRAPHIC CURSOR
+   ============================================================================ */
+.iei-nexus-canvas-bg {
+  background-color: #040812;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(8, 124, 255, 0.14) 0%, rgba(7, 13, 28, 0.72) 48%, rgba(4, 8, 18, 0.98) 100%),
+    radial-gradient(rgba(0, 217, 255, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.iei-hud-glass {
+  background: linear-gradient(155deg, rgba(6, 11, 22, 0.36) 0%, rgba(4, 8, 17, 0.54) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(240, 185, 56, 0.28);
+  box-shadow:
+    0 24px 64px -16px rgba(0, 0, 0, 0.75),
+    0 0 36px -12px rgba(8, 124, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.iei-hud-text-shadow {
+  text-shadow: 0 2px 10px rgba(2, 6, 16, 0.88);
+}
+
+/* Subtle dark scrollbar inside HUD overlay */
+.iei-hud-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.iei-hud-scroll::-webkit-scrollbar-track {
+  background: rgba(6, 11, 22, 0.35);
+  border-radius: 9999px;
+}
+.iei-hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(240, 185, 56, 0.35);
+  border-radius: 9999px;
+}
+.iei-hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(240, 185, 56, 0.65);
+}
+
+/* Hide native pointer ONLY inside nexus page on fine-pointer non-reduced-motion desktop devices,
+   while preserving native text cursor on inputs/textareas/selects */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .iei-holo-cursor-active,
+  .iei-holo-cursor-active a,
+  .iei-holo-cursor-active button,
+  .iei-holo-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+
+  .iei-holo-cursor-active input,
+  .iei-holo-cursor-active textarea,
+  .iei-holo-cursor-active select,
+  .iei-holo-cursor-active [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+@keyframes iei-ripple-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+}
+
+.iei-cursor-ripple {
+  animation: iei-ripple-burst 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

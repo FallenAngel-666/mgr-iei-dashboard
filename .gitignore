@@ -57,6 +57,7 @@ workflows/
 # 7. Database Backups & Synchronization Caches
 backups/
 database/seed-from-firestore.sql
+database/iei_complete_database.sql
 database/backups/
 *.dump
 *.sql.gz
